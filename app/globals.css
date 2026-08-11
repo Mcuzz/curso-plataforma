@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --papel: #faf8f5;
+  --tinta: #1b1e27;
+  --tinta-suave: #6b6d74;
+  --borde: #e4dfd6;
+  --dorado: #b5872f;
+  --dorado-suave: #f0e2c4;
+  --teal: #1f6f63;
+  --teal-suave: #dcece8;
+  --error: #b5533c;
+  --panel: #ffffff;
+  --radio: 14px;
+  --sombra: 0 4px 20px rgba(27, 30, 39, 0.06);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  margin: 0 0 0.5em;
+  line-height: 1.15;
+}
+
+p { line-height: 1.6; margin: 0 0 1em; }
+
+a { color: inherit; }
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ---------- Layout del reproductor de curso ---------- */
+
+.curso-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 820px) {
+  .curso-layout { grid-template-columns: 1fr; }
+}
+
+.curso-sidebar {
+  background: var(--panel);
+  border-right: 1px solid var(--borde);
+  padding: 28px 22px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 820px) {
+  .curso-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--borde); }
+}
+
+.curso-titulo { font-size: 1.4rem; }
+.curso-alumno { color: var(--tinta-suave); font-size: 0.9rem; margin-bottom: 16px; }
+.curso-porcentaje { font-size: 0.85rem; color: var(--tinta-suave); margin: 8px 0 20px; }
+
+.curso-contenido {
+  padding: 48px clamp(20px, 5vw, 72px);
+  max-width: 760px;
+}
+
+/* ---------- Barra de progreso ---------- */
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--borde);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--dorado));
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-fill { transition: none; }
+}
+
+/* ---------- Módulos / lecciones ---------- */
+
+.modulo { margin-bottom: 6px; }
+
+.modulo-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 12px 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--tinta);
+}
+
+.modulo-contador {
+  font-size: 0.78rem;
+  color: var(--tinta-suave);
+  font-weight: 500;
+}
+
+.leccion-lista { list-style: none; margin: 0 0 8px; padding: 0; }
+
+.leccion-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 10px;
+  text-align: left;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+
+.leccion-item.activa {
+  background: var(--teal-suave);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.leccion-item.completada .leccion-check {
+  color: var(--dorado);
+  font-weight: 700;
+}
+
+.leccion-check { width: 14px; display: inline-block; }
+.leccion-tipo { margin-left: auto; font-size: 0.75rem; opacity: 0.6; }
+
+/* ---------- Panel de lección ---------- */
+
+.leccion-panel {
+  animation: aparecer 0.4s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leccion-panel { animation: none; }
+}
+
+.video-wrap {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: var(--radio);
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: #000;
+}
+
+.video-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.texto-contenido { color: var(--tinta); }
+
+.btn-primario {
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: 99px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.btn-secundario {
+  display: inline-block;
+  background: var(--panel);
+  color: var(--tinta);
+  border: 1px solid var(--borde);
+  border-radius: 99px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+/* ---------- Quiz ---------- */
+
+.quiz-pregunta {
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  padding: 16px 18px;
+  margin: 0 0 16px;
+}
+
+.quiz-pregunta legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+
+.quiz-opcion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  font-size: 0.92rem;
+}
+
+.resultado-ok { color: var(--teal); font-weight: 600; }
+.resultado-fail { color: var(--error); font-weight: 600; }
+
+/* ---------- Certificado ---------- */
+
+.certificado-cta {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: var(--radio);
+  background: var(--dorado-suave);
+  text-align: center;
+}
+
+.certificado-pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 40px 16px;
+  background: var(--papel);
+}
+
+.certificado {
+  width: min(900px, 92vw);
+  aspect-ratio: 1.42;
+  background: var(--panel);
+  border-radius: 4px;
+  box-shadow: var(--sombra);
+}
+
+.certificado-borde {
+  height: 100%;
+  margin: 18px;
+  border: 2px solid var(--dorado);
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.certificado-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.75rem;
+  color: var(--dorado);
+  margin-bottom: 12px;
+}
+
+.certificado-nombre { font-size: clamp(1.6rem, 5vw, 2.6rem); margin-bottom: 8px; }
+.certificado-texto { color: var(--tinta-suave); margin-bottom: 6px; }
+.certificado-curso { font-size: clamp(1.2rem, 3.5vw, 1.8rem); color: var(--teal); }
+
+.certificado-pie {
+  display: flex;
+  gap: 40px;
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: var(--tinta-suave);
+}
+
+.certificado-acciones { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+@media print {
+  .certificado-acciones { display: none; }
+  .certificado-pagina { padding: 0; }
+}
